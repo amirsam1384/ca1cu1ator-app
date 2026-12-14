@@ -2,6 +2,9 @@ name: Build Android APK
 
 on:
 workflow_dispatch:
+push:
+branches:
+- main
 
 jobs:
 build:
@@ -14,7 +17,7 @@ steps:
   - name: Install dependencies
     run: |
       sudo apt-get update
-      sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+      sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
 
   - name: Install Buildozer
     run: |
@@ -22,12 +25,10 @@ steps:
       echo "$HOME/.local/bin" >> $GITHUB_PATH
 
   - name: Build APK
-    run: |
-      yes | buildozer android debug
+    run: yes | buildozer android debug
 
   - name: Upload APK
     uses: actions/upload-artifact@v4
     with:
       name: calculator-apk
       path: bin/*.apk
-      if-no-files-found: error
